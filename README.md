@@ -107,6 +107,57 @@ npm test   # needs Postgres; set DATABASE_URL or run one on localhost:5432
 
 The store contract runs against both the memory and Postgres stores, including 20 concurrent deliveries of one event (exactly one wins the lock).
 
+## Run it locally
+
+### macOS
+
+1. Install Node 22: `brew install node@22` (or [nvm](https://github.com/nvm-sh/nvm): `nvm install 22`).
+2. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. (Or use Postgres.app or `brew install postgresql@16`.)
+3. Run:
+
+```sh
+git clone https://github.com/wonderful-guy/webhook-inbox.git
+cd webhook-inbox
+npm install
+./scripts/db-up.sh
+export DATABASE_URL=postgres://postgres:postgres@localhost:54329/postgres
+npm test
+npm run build
+```
+
+### Windows (PowerShell)
+
+1. Install Node 22: `winget install OpenJS.NodeJS.LTS` (or [nvm-windows](https://github.com/coreybutler/nvm-windows)).
+2. Install [Docker Desktop](https://www.docker.com/products/docker-desktop/) and start it. (Or install Postgres from postgresql.org.)
+3. Run:
+
+```powershell
+git clone https://github.com/wonderful-guy/webhook-inbox.git
+cd webhook-inbox
+npm install
+.\scripts\db-up.ps1
+$env:DATABASE_URL = "postgres://postgres:postgres@localhost:54329/postgres"
+npm test
+npm run build
+```
+
+### Linux
+
+1. Install Node 22 (via [nvm](https://github.com/nvm-sh/nvm) or NodeSource) and Docker Engine with the compose plugin. (Or `sudo apt install postgresql`.)
+2. Run:
+
+```sh
+git clone https://github.com/wonderful-guy/webhook-inbox.git
+cd webhook-inbox
+npm install
+./scripts/db-up.sh
+export DATABASE_URL=postgres://postgres:postgres@localhost:54329/postgres
+npm test
+npm run build
+```
+
+`./scripts/db-down.sh` stops and removes the test database. Any Postgres 14+ works: set `DATABASE_URL` to it instead of using Docker. Tests create random schemas and drop them afterwards.
+
 ## Author
 
 Built by Roman Baranov. [LinkedIn](https://www.linkedin.com/in/deserwantus) · [Portfolio](https://wonderful-guy.github.io) · [GitHub](https://github.com/wonderful-guy)

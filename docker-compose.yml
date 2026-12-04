@@ -1,0 +1,14 @@
+# Local Postgres for running the tests. Uses port 54329 so it does not clash
+# with a Postgres you may already run on 5432.
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "54329:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
